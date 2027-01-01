@@ -420,7 +420,13 @@ body[data-theme] .btn[style*="#fde68a"],body[data-theme] .btn[style*="#f59e0b"],
 <button class="dItem" onclick="closeDrawer();openTheme()">🎨 الثيمات والألوان</button>
 <button class="dItem" onclick="closeDrawer();openAbout()">ℹ️ حول التطبيق</button>
 <button class="dItem" onclick="closeDrawer();openContact()">📞 تواصل معنا</button>
+<div style="padding:10px 16px;border-top:1px solid #e2e8f0">
+<b>☁️ المزامنة بين الأجهزة</b>
+<label>كود المصنع</label><input id="drawer_syncCode" placeholder="مثال: ALJARB-7846" style="text-transform:uppercase">
+<label><input type="checkbox" id="drawer_syncOn"> تفعيل المزامنة</label>
+<button class="btn" style="width:100%;margin-top:6px" onclick="saveDrawerSync()">💾 حفظ وتفعيل المزامنة</button>
 <button class="dItem" onclick="closeDrawer();syncNow()">☁️ مزامنة الآن</button>
+</div>
 <button class="dItem" onclick="closeDrawer();managerLogin()">🔑 دخول المدير / تبديل الدور</button>
 <button class="dItem" onclick="closeDrawer()" style="color:#ef4444">✕ إغلاق القائمة</button>
 </aside>
@@ -662,7 +668,8 @@ function openAlerts(){playAlertSound(); document.getElementById('alertsList').in
 ['qHome','sQuick','rQuick'].forEach(id=>{let e=document.getElementById(id); if(e) e.addEventListener('input',render);});
 
 /* ===== Drawer ===== */
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open');}
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open');let c=document.getElementById('drawer_syncCode');if(c)c.value=(S.settings&&S.settings.syncCode)||'';let o=document.getElementById('drawer_syncOn');if(o)o.checked=!!(S.settings&&S.settings.syncOn);}
+function saveDrawerSync(){let code=(document.getElementById('drawer_syncCode').value||'').toUpperCase().trim();if(!code){toast('اكتب كود المصنع أولاً',1);return;}if(!S.settings)S.settings={};S.settings.syncCode=code;S.settings.syncOn=document.getElementById('drawer_syncOn').checked;saveLocal();closeDrawer();initSync();if(S.settings.syncOn){toast('☁️ تم حفظ الكود وتفعيل المزامنة ✓');setTimeout(syncNow,800);}else toast('⏸️ تم حفظ الكود والمزامنة متوقفة');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
 let _swX=null,_swY=null;
 document.addEventListener('touchstart',e=>{let t=e.touches[0];_swX=t.clientX;_swY=t.clientY;},{passive:true});
